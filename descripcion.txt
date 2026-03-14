@@ -1,0 +1,76 @@
+Título del proyecto
+
+Desarrollo de Marketplace Escalable – Plataforma de Productos Sustentables y Producción Nacional Argentina
+
+Descripción del proyecto
+
+Estamos desarrollando MercadoAhora, un marketplace digital enfocado en promover productos de origen nacional argentino, especialmente aquellos vinculados a producción agroecológica, orgánica, artesanal y sustentable.
+
+La plataforma busca conectar productores locales con consumidores que valoran productos de calidad, producción responsable y cuidado del ecosistema. El objetivo es crear una alternativa moderna de marketplace que priorice la economía local y la transparencia sobre el impacto ambiental de los productos.
+
+El proyecto debe desarrollarse con una arquitectura sólida y escalable, ya que nuestra intención es que la plataforma pueda crecer en el futuro e incorporar nuevas funcionalidades como aplicaciones móviles, integraciones externas y sistemas inteligentes de recomendación.
+
+Características principales del marketplace
+
+* Registro de usuarios compradores y vendedores
+* Panel de vendedores para gestión de productos
+* Publicación de productos con imágenes y descripción
+* Sistema de pedidos y carrito de compras
+* Integración con pasarela de pagos
+* Panel administrativo para control interno
+* Buscador y filtros de productos
+* Diseño responsive (mobile-first)
+
+Sistema de clasificación ecológica
+
+El marketplace tendrá un sistema de clasificación ambiental (EcoScore) que mostrará el impacto ambiental de los productos mediante colores.
+
+Ejemplo:
+
+Verde claro – agroecológico certificado
+Verde – orgánico o natural
+Amarillo – producción artesanal nacional
+Naranja – producción industrial nacional
+Rojo – productos con mayor impacto ambiental
+
+Los productos más sustentables tendrán mayor visibilidad dentro de la plataforma.
+
+Arquitectura tecnológica recomendada
+
+Backend: Laravel (PHP)
+Frontend: Next.js o interfaz moderna responsive
+Base de datos: PostgreSQL o MySQL
+API preparada para futuras integraciones
+Repositorio del proyecto en GitHub
+
+Preparación para futuras funcionalidades
+
+La arquitectura debe quedar preparada para:
+
+* Webhooks para integraciones externas
+* Plugins CMS (WooCommerce, Shopify, TiendaNube)
+* Recomendaciones de productos personalizadas
+* Aplicación móvil futura
+* Integraciones logísticas
+* Mapa de productores locales
+
+Infraestructura
+
+El proyecto deberá quedar funcionando en un servidor VPS (por ejemplo Hostinger u otro proveedor similar) y desplegado en el dominio:
+
+[www.mercadoahora.com.ar](http://www.mercadoahora.com.ar)
+
+Entrega esperada
+
+* Código fuente completo
+* Proyecto subido a GitHub
+* Documentación básica de instalación
+* Base de datos configurada
+* Marketplace funcionando y listo para pruebas
+
+Buscamos un desarrollador con experiencia en marketplaces o plataformas de comercio electrónico, que pueda construir una base tecnológica sólida para el crecimiento del proyecto.
+
+Valoramos buena comunicación, claridad técnica y capacidad de proponer mejoras en la arquitectura del sistema.
+Contexto general del proyecto
+
+Contexto general del proyecto MercadoAhora es una iniciativa orientada a desarrollar un marketplace digital que priorice la producción nacional argentina y promueva un modelo de consumo más consciente y sustentable. El objetivo del proyecto es crear una plataforma que conecte directamente a productores, emprendedores y pequeñas empresas con consumidores interesados en productos de origen local, especialmente aquellos vinculados a prácticas agroecológicas, orgánicas, artesanales y responsables con el medio ambiente. En el mercado actual predominan plataformas de comercio electrónico que priorizan el volumen de ventas y productos importados. MercadoAhora busca ofrecer una alternativa que destaque la producción local, la trazabilidad de los productos y el impacto ambiental de cada artículo ofrecido. La plataforma incorporará herramientas que permitan visualizar el origen de los productos, el tipo de producción y su impacto ecológico, utilizando un sistema de clasificación ambiental que ayude a los usuarios a tomar decisiones de compra más informadas. Además, el sistema se diseñará con una arquitectura tecnológica preparada para crecer en el tiempo, permitiendo integrar nuevas funcionalidades como aplicaciones móviles, integraciones con otras plataformas de comercio electrónico, automatizaciones mediante webhooks, recomendaciones personalizadas de productos y sistemas logísticos. El proyecto apunta a construir una base tecnológica sólida para que el marketplace pueda escalar gradualmente y consolidarse como una plataforma que impulse la economía regional, fomente la producción sustentable y facilite el acceso a productos argentinos de calidad.

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --color-eco-agroecological: #86efac;
+  --color-eco-organic: #22c55e;
+  --color-eco-artisanal: #facc15;
+  --color-eco-industrial: #f97316;
+  --color-eco-high-impact: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.nav-link {
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.nav-link:hover {
+  background: #f1f5f9 !important;
+  transform: translateY(-1px);
+}
+
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.btn-primary {
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover:not([disabled]) {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.btn-primary:active:not([disabled]) {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+  box-shadow: none;
+}

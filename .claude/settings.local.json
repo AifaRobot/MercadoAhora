@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(docker compose:*)",
+      "Bash(npx prisma:*)",
+      "Bash(npm run:*)",
+      "Bash(node:*)",
+      "Bash(curl:*)",
+      "Bash(__NEW_LINE_584400162077d19e__ curl:*)",
+      "Bash(ls D:/Proyectos/MercadoAhora/frontend/Dockerfile* D:/Proyectos/MercadoAhora/backend/Dockerfile* 2>/dev/null)",
+      "Bash(find \"D:/Proyectos/MercadoAhora\" -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.webp\" 2>/dev/null | grep -i readme)"
+    ]
+  }
+}

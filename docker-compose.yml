@@ -1,0 +1,113 @@
+services:
+
+  postgres:
+    profiles:
+      - dev
+      - prod
+    image: postgres:16
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: mercadoahora
+      TZ: America/Argentina/Buenos_Aires
+      PGTZ: America/Argentina/Buenos_Aires
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "admin", "-d", "mercadoahora"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - net
+
+  dev-backend:
+    profiles:
+      - dev
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: dev-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: sh -c "npx prisma generate && npx prisma db push && npm run start:dev"
+    networks:
+      - net
+    env_file:
+      - ./backend/.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dev-frontend:
+    profiles:
+      - dev
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: dev-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      # Server-side fetches (container → container)
+      API_URL: http://dev-backend:8000/api
+      # Client-side fetches (browser → localhost)
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      # Polling para HMR en Docker sobre Windows
+      WATCHPACK_POLLING: "true"
+    networks:
+      - net
+    depends_on:
+      - dev-backend
+
+  prod-backend:
+    profiles:
+      - prod
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    container_name: prod-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: sh -c "npx prisma generate && npx prisma migrate deploy && npm run start:prod"
+    networks:
+      - net
+    env_file:
+      - ./backend/.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  prod-frontend:
+    profiles:
+      - prod
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    container_name: prod-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL: http://prod-backend:8000/api
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    networks:
+      - net
+    depends_on:
+      - prod-backend
+
+networks:
+  net:
